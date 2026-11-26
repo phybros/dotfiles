@@ -20,7 +20,7 @@ set $term ghostty
 set $menu j4-dmenu-desktop -I
 set $browser google-chrome-stable
 
-font pango:JetBrains Mono Nerd Font 9
+font pango:JetBrains Mono Nerd Font 8
 
 ### Output configuration
 #
@@ -175,6 +175,13 @@ output * bg #008080 solid_color
     # Show the next scratchpad window or hide the focused scratchpad window.
     # If there are multiple scratchpad windows, this command cycles through them.
     bindsym $mod+minus scratchpad show
+
+    # Float a window by its title (supports regex)
+    for_window [app_id="qalculate-gtk"] floating enable
+
+    # Float common dialog/pop-up window roles
+    for_window [window_role="pop-up"] floating enable
+    for_window [window_role="dialog"] floating enable
 #
 # Resizing containers:
 #
