@@ -16,3 +16,6 @@ require('lsp')
 
 -- how to deal with warnings and errors
 require('diagnostics')
+
+-- keymaps (needs plugins loaded first)
+require('keymaps')
