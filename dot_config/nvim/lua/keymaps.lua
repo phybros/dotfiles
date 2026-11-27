@@ -2,7 +2,8 @@
 -- lsp keybinds
 -- TODO: probably should add more here :D
 --
-vim.keymap.set('n', '<Leader>gd', vim.lsp.buf.definition, { desc = '[g]o to [d]efinition' })
+vim.keymap.set('n', '<Leader>gd', fzf.lsp_definitions, { desc = '[g]o to [d]efinition' })
+vim.keymap.set('n', '<Leader>gr', fzf.lsp_references, { desc = 'show all [r]eferences' })
 
 --
 -- fzf keymaps
