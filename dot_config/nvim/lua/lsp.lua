@@ -14,10 +14,10 @@ vim.lsp.enable('lua_ls')
 vim.lsp.config['clangd'] = {
     cmd = {
         'clangd',
-        '--background-index',            -- Index the whole project in the background
-        '--clang-tidy',                  -- Extra lint diagnostics
-        '--header-insertion=iwyu',       -- Auto-add #includes for completed symbols
-        '--completion-style=detailed',   -- One entry per overload
+        '--background-index',               -- Index the whole project in the background
+        '--clang-tidy',                     -- Extra lint diagnostics
+        '--header-insertion=iwyu',          -- Auto-add #includes for completed symbols
+        '--completion-style=detailed',      -- One entry per overload
         '--function-arg-placeholders=true', -- Complete args as snippet placeholders
         '--fallback-style=llvm',
     },
@@ -39,3 +39,7 @@ vim.lsp.enable('clangd')
 
 -- next
 
+--
+-- Keybinds for LSP
+--
+vim.keymap.set('n', '<Leader>gd', vim.lsp.buf.definition, { desc = '[g]o to [d]efinition' })

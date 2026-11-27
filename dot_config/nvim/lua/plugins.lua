@@ -21,6 +21,20 @@ vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
 require("nvim-treesitter").install({ 'lua', 'c', 'cpp', 'python' })
 
 --
+-- which key????
+--
+vim.pack.add({ "https://github.com/folke/which-key.nvim" })
+require("which-key").setup({
+    delay = 350,
+})
+
+--
+-- todo comments
+--
+vim.pack.add({ "https://github.com/folke/todo-comments.nvim" })
+require("todo-comments").setup()
+
+--
 -- conform (formatting!)
 --
 vim.pack.add({
@@ -77,6 +91,8 @@ map("<leader>sh", fzf.helptags, "Help tags")
 map("<leader>sr", fzf.resume, "Resume last picker")
 map("<leader>sd", fzf.diagnostics_document, "Diagnostics (buffer)")
 map("<leader><leader>", fzf.buffers, "Buffers")
+-- needs todo-comments installed
+map("<leader>st", "<cmd>TodoFzfLua<cr>", "TODO items")
 
 -- use fzf-lua instead of netrw
 -- disable netrw (anywhere in init.lua works; options.lua is a good spot)
