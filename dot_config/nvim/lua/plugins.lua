@@ -1,8 +1,4 @@
 --
--- Plugins!!
---
-
---
 -- mini-pairs
 --
 vim.pack.add({ "https://github.com/nvim-mini/mini.pairs" })
@@ -62,11 +58,6 @@ conform.setup({
     },
 })
 
--- manual format: <leader>f in normal or visual mode
-vim.keymap.set({ "n", "v" }, "<leader>f", function()
-    conform.format({ async = true, lsp_format = "fallback" })
-end, { desc = "Format buffer" })
-
 -- makes gq use conform too
 vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 
@@ -82,39 +73,6 @@ local fzf = require("fzf-lua")
 fzf.setup({})            -- or fzf.setup({ "telescope" }) for a telescope-style layout
 fzf.register_ui_select() -- use fzf-lua for vim.ui.select (code actions etc.)
 
-local map = function(lhs, fn, desc) vim.keymap.set("n", lhs, fn, { desc = desc }) end
-map("<leader>sf", fzf.files, "Find files")
-map("<leader>sg", fzf.live_grep, "Grep project")
-map("<leader>sw", fzf.grep_cword, "Grep word under cursor")
-map("<leader>sb", fzf.buffers, "Buffers")
-map("<leader>sh", fzf.helptags, "Help tags")
-map("<leader>sr", fzf.resume, "Resume last picker")
-map("<leader>sd", fzf.diagnostics_document, "Diagnostics (buffer)")
-map("<leader><leader>", fzf.buffers, "Buffers")
--- needs todo-comments installed
-map("<leader>st", "<cmd>TodoFzfLua<cr>", "TODO items")
-
--- use fzf-lua instead of netrw
--- disable netrw (anywhere in init.lua works; options.lua is a good spot)
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
-
-vim.api.nvim_create_autocmd("VimEnter", {
-    group = vim.api.nvim_create_augroup("dir_picker", { clear = true }),
-    callback = function()
-        if vim.fn.argc() ~= 1 then return end
-        local arg = vim.fn.argv(0)
-        if vim.fn.isdirectory(arg) == 0 then return end
-
-        vim.cmd.cd(arg) -- make the directory your cwd
-        local dirbuf = vim.fn.bufnr(arg)
-        vim.cmd.enew()  -- swap in a clean empty buffer
-        if dirbuf > 0 then vim.api.nvim_buf_delete(dirbuf, { force = true }) end
-
-        vim.schedule(function() require("fzf-lua").files() end)
-    end,
-})
-
 --
 -- git signs
 --
@@ -123,3 +81,19 @@ vim.pack.add({
 })
 
 require('gitsigns').setup()
+
+--
+-- COMPLETION!
+--
+vim.pack.add({
+    "https://github.com/rafamadriz/friendly-snippets", -- optional: snippet collection
+    { src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
+})
+
+require("blink.cmp").setup({
+    keymap = { preset = "super-tab" }, -- <C-y> accepts; or "enter" / "super-tab"
+    completion = { documentation = { auto_show = true } },
+    sources = { default = { "lsp", "path", "snippets", "buffer" } },
+    fuzzy = { implementation = "prefer_rust_with_warning" },
+    signature = { enabled = true },
+})

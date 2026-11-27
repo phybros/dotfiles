@@ -36,10 +36,3 @@ vim.lsp.config['clangd'] = {
     },
 }
 vim.lsp.enable('clangd')
-
--- next
-
---
--- Keybinds for LSP
---
-vim.keymap.set('n', '<Leader>gd', vim.lsp.buf.definition, { desc = '[g]o to [d]efinition' })
