@@ -1,3 +1,6 @@
+local fzf = require("fzf-lua")
+local conform = require("conform")
+
 --
 -- lsp keybinds
 -- TODO: probably should add more here :D
