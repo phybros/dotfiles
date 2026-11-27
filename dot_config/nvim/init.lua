@@ -16,6 +16,3 @@ require('lsp')
 
 -- how to deal with warnings and errors
 require('diagnostics')
-
--- autocomplete and intellisense
-require('completion')
