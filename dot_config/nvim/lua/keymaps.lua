@@ -10,6 +10,10 @@ end
 vim.keymap.set("i", "jk", "<Esc>")
 vim.keymap.set("i", "kj", "<Esc>")
 
+-- easier end of line
+vim.keymap.set("n", "H", "^")
+vim.keymap.set("n", "L", "$")
+
 --
 -- lsp keybinds
 -- TODO: probably should add more here :D
