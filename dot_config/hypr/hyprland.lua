@@ -51,7 +51,7 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 hl.config({
     general = {
         gaps_in = 3,
-        gaps_out = 3,
+        gaps_out = 0,
         border_size = 1,
         col = {
             active_border = { colors = { "rgba(0279a1ff)", "rgba(01516bff)" }, angle = 45 },
