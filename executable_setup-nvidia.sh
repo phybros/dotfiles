@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ### ------------------------------------------------------------
-### 1. Enable multilib
+### Enable multilib
 ### ------------------------------------------------------------
 
 PACMAN_CONF="/etc/pacman.conf"
@@ -17,14 +17,14 @@ else
 fi
 
 ### ------------------------------------------------------------
-### 2. Update system
+### Update system
 ### ------------------------------------------------------------
 
 echo "Updating system packages..."
 sudo pacman -Syu --noconfirm
 
 ### ------------------------------------------------------------
-### 3. Install NVIDIA packages
+### Install NVIDIA packages
 ### ------------------------------------------------------------
 
 NVIDIA_DRIVER_PACKAGE="nvidia-open-lts"
@@ -43,15 +43,15 @@ echo "Installing NVIDIA packages..."
 sudo pacman -S --needed --noconfirm "${PACKAGES_TO_INSTALL[@]}"
 
 ### ------------------------------------------------------------
-### 6. Regenerate initramfs
+### Regenerate initramfs
 ### ------------------------------------------------------------
 
 echo "Regenerating initramfs..."
 sudo mkinitcpio -P
 
 ### ------------------------------------------------------------
-### 7. Finish
+### Finish
 ### ------------------------------------------------------------
 
-echo "Done! NVIDIA drivers, early modules, and DRM modeset are configured."
+echo "Done! NVIDIA drivers are configured."
 echo "Reboot to activate everything."
