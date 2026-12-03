@@ -25,12 +25,8 @@ local browser = "google-chrome-stable"
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("systemctl --user start elephant.service")
-    hl.exec_cmd("walker --gapplication-service")
     hl.exec_cmd("waybar")
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("swaync")
-    hl.exec_cmd("hypridle")
     hl.exec_cmd(terminal)
 end)
 
@@ -50,8 +46,8 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 
 hl.config({
     general = {
-        gaps_in = 3,
-        gaps_out = 0,
+        gaps_in = 2,
+        gaps_out = 4,
         border_size = 1,
         col = {
             active_border = { colors = { "rgba(0279a1ff)", "rgba(01516bff)" }, angle = 45 },

@@ -2,7 +2,7 @@
 // Clean, minimal setup for Hyprland
 {
     "layer": "top",
-    "position": "bottom",
+    "position": "top",
     "height": 24,
     "spacing": 0,
     "margin-top": 0,
@@ -21,12 +21,12 @@
     ],
 
     "modules-right": [
-        "tray",
-	"custom/screenshot",
+        // "custom/screenshot",
         "idle_inhibitor",
         "bluetooth",
         "pulseaudio",
-        "network"
+        "network",
+        "tray",
     ],
 
     "custom/arch": {
@@ -39,9 +39,6 @@
     "hyprland/workspaces": {
         "format": "{id}",
         "on-click": "activate",
-        "persistent-workspaces": {
-          "*": 6
-        },
         "sort-by-number": true
     },
 
@@ -78,7 +75,7 @@
 
     "tray": {
         "icon-size": 16,
-        "spacing": 10
+        "spacing": 10,
     },
 
     "custom/screenshot": {
@@ -97,7 +94,7 @@
             "headphone": "󰋋",
             "default": ["󰕿", "󰖀", "󰕾"]
         },
-        "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"ghostty --command=pulsemixer\", { float = true })'",
+        "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"alacritty --command=pulsemixer\", { float = true })'",
         "tooltip-format": "{desc}"
     },
 
@@ -122,7 +119,7 @@
 
     "bluetooth": {
         "format": "<span size='large'></span> {num_connections}",
-        "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"ghostty --command=bluetui\", { float = true })'",
+        "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"alacritty --command=bluetui\", { float = true })'",
         "tooltip-format": "{num_connections} connected",
         "tooltip-format-connected": "{num_connections} devices connected\n\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
