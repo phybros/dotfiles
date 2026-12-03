@@ -11,8 +11,8 @@
 
     "modules-left": [
         "hyprland/workspaces",
-        "hyprland/submap",
-        "hyprland/window"
+        "hyprland/submap"
+        // "hyprland/window"
     ],
 
     "modules-center": [
@@ -30,7 +30,7 @@
     ],
 
     "custom/arch": {
-      "format": "<span size='large' color='#89b4fa'>󰣇</span>",
+      "format": "<span color='#89b4fa'>󰣇</span>",
       "tooltip-format": "󰣇 i use arch, btw"
     },
 
@@ -56,12 +56,12 @@
     // ========== CENTER MODULES ==========
 
     "clock": {
-        "format": "{:%a %b %d / %H:%M}",
-        "format-alt": "{:%Y-%m-%d / %H:%M:%S}",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "format": "{:%Y-%m-%d  %H:%M}",
+        "format-alt": "{:%a %b %d / %H:%M:%S}",
+        "tooltip-format": "<tt>{calendar}</tt>",
         "calendar": {
             "mode": "month",
-            "weeks-pos": "right",
+            // "weeks-pos": "right",
             "format": {
                 "months": "<span color='#f5c2e7'><b>{}</b></span>",
                 "weeks": "<span color='#94e2d5'>W{}</span>",
@@ -74,12 +74,12 @@
     // ========== RIGHT MODULES ==========
 
     "tray": {
-        "icon-size": 16,
-        "spacing": 10,
+        "icon-size": 13,
+        "spacing": 12,
     },
 
     "custom/screenshot": {
-      "format": "<span size='large'>󰹑</span>",
+      "format": "<span>󰹑</span>",
       "tooltip": true,
       "tooltip-format": "Screenshot\n\nLeft Click: fullscreen silent\nRight Click: fullscreen edit\nMiddle Click: area edit",
       "on-click-right": "grim - | swappy -f -",
@@ -88,8 +88,8 @@
     },
 
     "pulseaudio": {
-        "format": "<span size='large'>{icon}</span> {volume}%",
-        "format-muted": "<span size='large'>󰝟</span> muted",
+        "format": "<span>{icon}</span> {volume}%",
+        "format-muted": "<span>󰝟</span> muted",
         "format-icons": {
             "headphone": "󰋋",
             "default": ["󰕿", "󰖀", "󰕾"]
@@ -101,8 +101,8 @@
     "idle_inhibitor": {
       "format": "{icon}",
       "format-icons": {
-          "activated": "<span size='large'>󱩜</span>",
-          "deactivated": "<span size='large'>󰐂</span>"
+          "activated": "<span>󱩜</span>",
+          "deactivated": "<span>󰐂</span>"
       },
       "tooltip-format-activated": "Sleeping is Inhibited",
       "tooltip-format-deactivated": "Sleeping is Allowed"
@@ -110,7 +110,7 @@
 
     "network": {
         "format-wifi": "󰤨  {signalStrength}%",
-        "format-ethernet": "<span size='large'>󰈀</span>",
+        "format-ethernet": "<span>󰈀</span>",
         "format-disconnected": "󰤭  off",
         "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
@@ -118,7 +118,7 @@
     },
 
     "bluetooth": {
-        "format": "<span size='large'></span> {num_connections}",
+        "format": "<span></span> {num_connections}",
         "on-click": "hyprctl dispatch 'hl.dsp.exec_cmd(\"alacritty --command=bluetui\", { float = true })'",
         "tooltip-format": "{num_connections} connected",
         "tooltip-format-connected": "{num_connections} devices connected\n\n{device_enumerate}",
