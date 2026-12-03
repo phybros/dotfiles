@@ -1,11 +1,6 @@
 local fzf = require("fzf-lua")
 local conform = require("conform")
 
--- disable the arrow keys - may regret this
-for _, key in ipairs({ "<Up>", "<Down>", "<Left>", "<Right>" }) do
-    vim.keymap.set("n", key, "<Nop>")
-end
-
 -- jk and kj to get out of insert mode
 vim.keymap.set("i", "jk", "<Esc>")
 vim.keymap.set("i", "kj", "<Esc>")

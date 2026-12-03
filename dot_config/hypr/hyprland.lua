@@ -1,4 +1,4 @@
-------------------
+-----------------
 ---- MONITORS ----
 ------------------
 
@@ -15,9 +15,9 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal = "ghostty"
-local fileManager = "nemo"
-local menu = "walker"
+local terminal = "alacritty"
+local fileManager = "thunar"
+local menu = "hyprlauncher"
 local browser = "google-chrome-stable"
 
 -------------------
