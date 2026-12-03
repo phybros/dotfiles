@@ -14,6 +14,7 @@ SAVEHIST=$HISTSIZE
 setopt SHARE_HISTORY
 setopt HIST_IGNORE_DUPS
 
+bindkey -e
 bindkey "^[[H" beginning-of-line
 bindkey "^[[F" end-of-line
 bindkey "^[[3~" delete-char
@@ -29,7 +30,7 @@ alias du=dust
 
 eval "$(zoxide init zsh --cmd cd)"
 
-{{- if eq .chezmoi.hostname "ankh" "nebula" }}
+{{- if eq .chezmoi.hostname "osiris" "nebula" }}
 # jenv things
 export PATH="$HOME/.jenv/bin:$PATH"
 eval "$(jenv init -)"
@@ -51,7 +52,7 @@ export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
 {{- end }}
 
-{{- if eq .chezmoi.hostname "ankh" }}
+{{- if eq .chezmoi.hostname "osiris" }}
 if [ -z "$SSH_AUTH_SOCK" ]; then
     export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 fi
