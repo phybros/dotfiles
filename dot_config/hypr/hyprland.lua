@@ -30,7 +30,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("dunst")
     hl.exec_cmd("flameshot")
-    hl.exec_cmd("udiskie --tray")
+    hl.exec_cmd("udiskie")
 end)
 
 -------------------------------
